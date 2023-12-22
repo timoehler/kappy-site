@@ -1,4 +1,5 @@
-import {useState} from 'react'
+import {useState} from 'react';
+import moment from 'moment';
 import Button from 'react-bootstrap/Button';
 import { getSunrise, getSunset } from 'sunrise-sunset-js';
 
@@ -15,12 +16,10 @@ function App() {
 
   const intervalID = setInterval(myCallback, 1000);
 
-  let i = 0;
   function myCallback(a, b) {
-    if (i > 10){
+    if (moment().isSame(moment(sunset), 'minute')){
       setIsSunset(true)
     }
-    i+=5
   }
 
   console.log(`Try coming back at sunset... scheduled for ${sunset}`)
