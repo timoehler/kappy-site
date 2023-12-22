@@ -1,7 +1,7 @@
 import { useState } from "react";
 import moment from "moment";
 import Button from "react-bootstrap/Button";
-import { getSunrise, getSunset } from "sunrise-sunset-js";
+import { getSunset } from "sunrise-sunset-js";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 
