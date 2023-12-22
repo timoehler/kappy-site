@@ -21,7 +21,7 @@ function App() {
     }
   }
 
-  console.log(`Try coming back at sunset... scheduled for ${sunset}`);
+  console.log(`Try coming back at sunset... scheduled for ${moment(sunset).format('h:mm a')}`);
   return (
     <div className="App">
       <header className="App-header">
