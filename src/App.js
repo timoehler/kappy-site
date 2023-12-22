@@ -8,10 +8,20 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import './App.css';
 
 function App() {
-  const [enabled, setEnabled] = useState(false)
+  const [isSunset, setIsSunset] = useState(false)
   const [clicked, setClicked] = useState(false)
 
   const sunset = getSunset(44.918269, -93.530696)
+
+  const intervalID = setInterval(myCallback, 1000);
+
+  let i = 0;
+  function myCallback(a, b) {
+    if (i > 10){
+      setIsSunset(true)
+    }
+    i+=5
+  }
 
   console.log(`Try coming back at sunset... scheduled for ${sunset}`)
   return (
@@ -20,7 +30,7 @@ function App() {
         {!clicked && <div>
         Happy Birthday Kappy!
         <p>Come back at sunset</p>
-          <Button onClick={() => setClicked(true)}>Get your clue</Button>
+         {isSunset && <Button onClick={() => setClicked(true)}>Get your clue</Button>}
         </div>}
        
         {clicked && <div className='App-logo'>R</div>}
