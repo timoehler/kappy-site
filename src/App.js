@@ -1,7 +1,7 @@
 import { useState } from "react";
 import moment from "moment";
 import Button from "react-bootstrap/Button";
-import { getSunset } from "sunrise-sunset-js";
+import { getSunset, getSunrise } from "sunrise-sunset-js";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 
@@ -12,23 +12,26 @@ function App() {
   const [clicked, setClicked] = useState(false);
 
   const sunset = getSunset(44.918269, -93.530696);
+  const sunrise = getSunrise(44.918269, -93.530696);
 
   setInterval(myCallback, 1000);
 
   function myCallback(a, b) {
-    if (moment().isSame(moment(sunset), "minute")) {
+    if (moment().isSame(moment(sunset), "minute") || moment().isSame(moment(sunrise), "minute")) {
       setIsSunset(true);
+    } else {
+      setIsSunset(false)
     }
   }
 
-  console.log(`Try coming back at sunset... scheduled for ${moment(sunset).format('h:mm a')}`);
+  console.log(`Try coming back at sunrise or sunset... scheduled for ${moment(sunrise).format('h:mm a')} and ${moment(sunset).format('h:mm a')}`);
   return (
     <div className="App">
       <header className="App-header">
         {!clicked && (
           <div>
-            Happy Birthday Kappy!
-            <p>Come back at sunset</p>
+            Kasper,
+            <p>You're at the right spot to read this clue's rhyme, but the clock in your kitchen will tell you the time</p>
             {isSunset && (
               <Button onClick={() => setClicked(true)}>Get your clue</Button>
             )}
