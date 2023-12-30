@@ -17,14 +17,14 @@ function App() {
   setInterval(myCallback, 1000);
 
   function myCallback(a, b) {
-    if (moment().isSame(moment(sunset), "minute") || moment().isSame(moment(sunrise), "minute")) {
+    if (moment().isSame(moment(sunset), "minute") || moment().isSame(moment(sunrise), "minute") || moment().add(1,"minute").isSame(moment(sunset), "minute")) {
       setIsSunset(true);
     } else {
       setIsSunset(false)
     }
   }
 
-  console.log(`Try coming back at sunrise or sunset... scheduled for ${moment(sunrise).format('h:mm a')} and ${moment(sunset).format('h:mm a')}`);
+  console.log(`Try coming back at sunrise or sunset... scheduled for ${moment(sunrise).format('h:mm a')} and ${moment(sunset).format('h:mm a')}!`);
   return (
     <div className="App">
       <header className="App-header">
