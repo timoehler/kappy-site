@@ -36,3 +36,17 @@
     transform: rotate(360deg);
   }
 }
+
+
+.main-app {
+  background-image:url('https://images.squarespace-cdn.com/content/v1/5ee8d403805d5556cb8200b7/f982dddf-4776-4b9c-8382-84ebcb335540/_DSC6153.jpg');
+  background-position: top;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+
+  &.solved {
+    background-position: bottom;
+
+  }
+}
