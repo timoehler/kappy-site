@@ -30,7 +30,7 @@ function App() {
       <header className="App-header">
         {!clicked && (
           <div>
-            <p>You're at the right spot to read this clue's rhyme, but the clock in your kitchen will tell you the time</p>
+            <p>You're at the right spot to read this clue's rhyme, but the clock in your kitchen will tell you the time.</p>
             {isSunset && (
               <Button onClick={() => setClicked(true)}>Get your clue</Button>
             )}
