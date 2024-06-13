@@ -13,6 +13,24 @@
   }
 }
 
+.horizontal-group {
+  display: flex;
+}
+.blue {
+  color: #0081C8;
+}
+.yellow {
+  color: #FCB131;
+}
+.black {
+  color: #000000;
+}
+.green {
+  color: #00A651;
+}
+.red {
+  color: #EE334E;
+}
 .App-header {
   background-color: #282c34;
   min-height: 100vh;
@@ -39,7 +57,8 @@
 
 
 .main-app {
-  background-image:url('https://images.squarespace-cdn.com/content/v1/5ee8d403805d5556cb8200b7/f982dddf-4776-4b9c-8382-84ebcb335540/_DSC6153.jpg');
+  background: #888;
+  /* background-image:url('https://images.squarespace-cdn.com/content/v1/5ee8d403805d5556cb8200b7/f982dddf-4776-4b9c-8382-84ebcb335540/_DSC6153.jpg'); */
   background-position: top;
   position: absolute;
   height: 100%;
