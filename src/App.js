@@ -15,7 +15,8 @@ const App = () => {
   const [greenSolved, setGreenSolved] = useState(false);
   const [redSolved, setRedSolved] = useState(false);
 
-  const [allSolved, setAllSolved] = useState(false);
+  const allSolved =
+    blueSolved && yellowSolved && blackSolved && greenSolved && redSolved;
 
   if (!isReady) {
     return (
@@ -36,9 +37,9 @@ const App = () => {
               class="form-control"
               id="blueInput"
               placeholder="○"
-              onChange={(e) =>
-                setBlueSolved(e.target.value?.toLowerCase() === "vodka")
-              }
+              onChange={(e) => {
+                setBlueSolved(e.target.value?.toLowerCase() === "nowhere");
+              }}
             />
             <label for="blueInput">
               <strong>○</strong>
@@ -57,9 +58,9 @@ const App = () => {
               class="form-control"
               id="yellowInput"
               placeholder="○"
-              onChange={(e) =>
-                setYellowSolved(e.target.value?.toLowerCase() === "vodka")
-              }
+              onChange={(e) => {
+                setYellowSolved(e.target.value?.toLowerCase() === "happy");
+              }}
             />
             <label for="yellowInput">
               <strong>○</strong>
@@ -78,9 +79,9 @@ const App = () => {
               class="form-control"
               id="blackInput"
               placeholder="○"
-              onChange={(e) =>
-                setBlackSolved(e.target.value?.toLowerCase() === "vodka")
-              }
+              onChange={(e) => {
+                setBlackSolved(e.target.value?.toLowerCase() === "zelda");
+              }}
             />
             <label for="blackInput">
               <strong>○</strong>
@@ -99,9 +100,9 @@ const App = () => {
               class="form-control"
               id="greenInput"
               placeholder="○"
-              onChange={(e) =>
-                setGreenSolved(e.target.value?.toLowerCase() === "vodka")
-              }
+              onChange={(e) => {
+                setGreenSolved(e.target.value?.toLowerCase() === "teabox");
+              }}
             />
             <label for="yellowInput">
               <strong>○</strong>
@@ -120,9 +121,9 @@ const App = () => {
               class="form-control"
               id="redInput"
               placeholder="○"
-              onChange={(e) =>
-                setRedSolved(e.target.value?.toLowerCase() === "vodka")
-              }
+              onChange={(e) => {
+                setRedSolved(e.target.value?.toLowerCase() === "vodka");
+              }}
             />
             <label for="redInput">
               <strong>○</strong>
@@ -134,8 +135,7 @@ const App = () => {
           />
         </div>
       </div>
-
-      <Button onClick={() => setAllSolved(true)}>Submit</Button>
+      {allSolved && <Button onClick={() => console.log("tada")}>Submit</Button>}
     </div>
   );
 };
