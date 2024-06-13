@@ -15,10 +15,14 @@
 
 .input-container {
   display: flex;
-  max-width: 400px;
+  max-width: 150px;
   margin: 15px 30px;
   align-items: center;
 }
+.form-floating {
+  width: 150px;
+}
+
 .blue {
   color: #0081C8;
 }
@@ -39,6 +43,8 @@
   margin-right: 10rem;
   width: 2rem;
   height: 2rem;
+  position:absolute;
+  left:140px;
 }
 
 .not-solved {

@@ -13,7 +13,7 @@ const App = () => {
   const [yellowSolved, setYellowSolved] = useState(false);
   const [blackSolved, setBlackSolved] = useState(false);
   const [greenSolved, setGreenSolved] = useState(false);
-  const [redSolved, setRedSolved] = useState(false);
+  const [redSolved, setRedSolved] = useState(true);
 
   const allSolved =
     blueSolved && yellowSolved && blackSolved && greenSolved && redSolved;
