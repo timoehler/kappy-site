@@ -13,8 +13,11 @@
   }
 }
 
-.horizontal-group {
+.input-container {
   display: flex;
+  max-width: 400px;
+  margin: 15px 30px;
+  align-items: center;
 }
 .blue {
   color: #0081C8;
@@ -31,6 +34,18 @@
 .red {
   color: #EE334E;
 }
+
+.green-check {
+  margin-left: 1rem;
+  width: 2rem;
+  height: 2rem;
+}
+
+.not-solved {
+  display: none;
+}
+
+
 .App-header {
   background-color: #282c34;
   min-height: 100vh;

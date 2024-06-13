@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
+import Image from "react-bootstrap/Image";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 
@@ -8,7 +9,13 @@ import "./App.css";
 
 const isReady = true;
 const App = () => {
-  const [solved, setSolved] = useState(false);
+  const [blueSolved, setBlueSolved] = useState(false);
+  const [yellowSolved, setYellowSolved] = useState(false);
+  const [blackSolved, setBlackSolved] = useState(false);
+  const [greenSolved, setGreenSolved] = useState(false);
+  const [redSolved, setRedSolved] = useState(false);
+
+  const [allSolved, setAllSolved] = useState(false);
 
   if (!isReady) {
     return (
@@ -19,68 +26,116 @@ const App = () => {
   }
 
   return (
-    <div className={`main-app ${solved ? "solved" : "not-solved"}`}>
+    <div className={`main-app ${allSolved ? "all-solved" : "all-not-solved"}`}>
       <h1>The Crocker Code</h1>
-
       <div>
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="blueInput"
-            placeholder="○"
+        <div className="blue input-container">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="blueInput"
+              placeholder="○"
+              onChange={(e) =>
+                setBlueSolved(e.target.value?.toLowerCase() === "vodka")
+              }
+            />
+            <label for="blueInput">
+              <strong>○</strong>
+            </label>
+          </div>
+          <Image
+            className={`green-check ${blueSolved ? "solved" : "not-solved"}`}
+            src="checkmark.png"
           />
-          <label className="blue" for="blueInput">
-            <strong>○</strong>
-          </label>
         </div>
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="yellowInput"
-            placeholder="○"
+
+        <div className="yellow input-container">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="yellowInput"
+              placeholder="○"
+              onChange={(e) =>
+                setYellowSolved(e.target.value?.toLowerCase() === "vodka")
+              }
+            />
+            <label for="yellowInput">
+              <strong>○</strong>
+            </label>
+          </div>
+          <Image
+            className={`green-check ${yellowSolved ? "solved" : "not-solved"}`}
+            src="checkmark.png"
           />
-          <label className="yellow" for="yellowInput">
-            <strong>○</strong>
-          </label>
         </div>
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="blackInput"
-            placeholder="○"
+
+        <div className="black input-container">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="blackInput"
+              placeholder="○"
+              onChange={(e) =>
+                setBlackSolved(e.target.value?.toLowerCase() === "vodka")
+              }
+            />
+            <label for="blackInput">
+              <strong>○</strong>
+            </label>
+          </div>
+          <Image
+            className={`green-check ${blackSolved ? "solved" : "not-solved"}`}
+            src="checkmark.png"
           />
-          <label className="black" for="blackInput">
-            <strong>○</strong>
-          </label>
         </div>
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="greenInput"
-            placeholder="○"
+
+        <div className="green input-container">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="greenInput"
+              placeholder="○"
+              onChange={(e) =>
+                setGreenSolved(e.target.value?.toLowerCase() === "vodka")
+              }
+            />
+            <label for="yellowInput">
+              <strong>○</strong>
+            </label>
+          </div>
+          <Image
+            className={`green-check ${greenSolved ? "solved" : "not-solved"}`}
+            src="checkmark.png"
           />
-          <label className="green" for="greenInput">
-            <strong>○</strong>
-          </label>
         </div>
-        <div class="form-floating">
-          <input
-            type="text"
-            class="form-control"
-            id="redInput"
-            placeholder="○"
+
+        <div className="red input-container">
+          <div class="form-floating">
+            <input
+              type="text"
+              class="form-control"
+              id="redInput"
+              placeholder="○"
+              onChange={(e) =>
+                setRedSolved(e.target.value?.toLowerCase() === "vodka")
+              }
+            />
+            <label for="redInput">
+              <strong>○</strong>
+            </label>
+          </div>
+          <Image
+            className={`green-check ${redSolved ? "solved" : "not-solved"}`}
+            src="checkmark.png"
           />
-          <label className="red" for="redInput">
-            <strong>○</strong>
-          </label>
         </div>
       </div>
 
-      <Button onClick={() => setSolved(true)}>Submit</Button>
+      <Button onClick={() => setAllSolved(true)}>Submit</Button>
     </div>
   );
 };
