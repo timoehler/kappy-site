@@ -1,18 +1,3 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  font-size: 100px;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 5s linear;
-  }
-}
-
 .input-container {
   display: flex;
   max-width: 400px;
@@ -39,34 +24,6 @@
   color: #EE334E;
 }
 
-.green-check {
-  margin-right: 10rem;
-  width: 2rem;
-  height: 2rem;
-  position:absolute;
-  left:140px;
-}
-
-.not-solved {
-  display: none;
-}
-
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);
@@ -75,7 +32,6 @@
     transform: rotate(360deg);
   }
 }
-
 
 .main-app {
   background-image:url('../public/bg.png.jpg');
@@ -87,9 +43,4 @@
   width: 100vw;
   align-items: center;
   justify-content: center;
-
-  &.solved {
-    display:none;
-
-  }
 }
