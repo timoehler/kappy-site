@@ -15,12 +15,12 @@
 
 .input-container {
   display: flex;
-  max-width: 150px;
+  max-width: 400px;
   margin: 15px 30px;
   align-items: center;
 }
 .form-floating {
-  width: 150px;
+  width: 400px;
 }
 
 .blue {
@@ -78,15 +78,18 @@
 
 
 .main-app {
-  background: #888;
-  /* background-image:url('https://images.squarespace-cdn.com/content/v1/5ee8d403805d5556cb8200b7/f982dddf-4776-4b9c-8382-84ebcb335540/_DSC6153.jpg'); */
-  background-position: top;
-  position: absolute;
-  height: 100%;
-  width: 100%;
+  background-image:url('../public/bg.png.jpg');
+  background-color: rgba(0, 0, 0, 0);
+  background-blend-mode: overlay;
+  background-size: cover;
+  display:flex;
+  height: 100vh;
+  width: 100vw;
+  align-items: center;
+  justify-content: center;
 
   &.solved {
-    background-position: bottom;
+    display:none;
 
   }
 }
