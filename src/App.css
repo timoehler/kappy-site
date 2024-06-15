@@ -34,13 +34,28 @@
 }
 
 .main-app {
-  background-image:url('../public/bg.png.jpg');
-  background-color: rgba(0, 0, 0, 0);
-  background-blend-mode: overlay;
-  background-size: cover;
+  /* background-image:url('../public/bg.png.jpg'); */
+  /* background-color: rgba(0, 0, 0, 0); */
+  background:#b6aeae;
+  /* background-blend-mode: overlay; */
+  /* background-size: cover; */
   display:flex;
   height: 100vh;
   width: 100vw;
   align-items: center;
   justify-content: center;
+}
+
+.vertical-layout {
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+}
+
+.crocker-code-logo {
+  height: 5rem;
+  width: 5rem;
+  background-image:url('../public/logo-color.png');
+  background-size: contain;
+
 }
