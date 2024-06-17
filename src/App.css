@@ -29,14 +29,14 @@
     transform: rotate(0deg);
   }
   to {
-    transform: rotate(360deg);
+    transform: rotate(1080deg);
   }
 }
 
 .main-app {
   /* background-image:url('../public/bg.png.jpg'); */
   /* background-color: rgba(0, 0, 0, 0); */
-  background:#b6aeae;
+  /* background:#b6aeae; */
   /* background-blend-mode: overlay; */
   /* background-size: cover; */
   display:flex;
@@ -53,9 +53,27 @@
 }
 
 .crocker-code-logo {
-  height: 5rem;
-  width: 5rem;
+  height: 75px;
+  width: 75px;
   background-image:url('../public/logo-color.png');
   background-size: contain;
 
+}
+
+@keyframes back-change {
+  from { background: rgba(133,133,133,.95) }
+    to { background: rgba(0,0,0,1) }
+}
+
+.all-solved {
+  .main-app {
+    animation: back-change 1s linear;
+    background: #000;
+  }
+  .crocker-code-logo {
+    animation:App-logo-spin 1.5s ease-in-out;
+    animation-delay: 1.5s;
+    animation-iteration-count: 1;
+    transform-origin: 39px 39px;
+  }
 }
