@@ -32,13 +32,11 @@
     transform: rotate(1080deg);
   }
 }
-
+.main-app-wrapper {
+  transform: translate(0%);
+}
 .main-app {
-  /* background-image:url('../public/bg.png.jpg'); */
-  /* background-color: rgba(0, 0, 0, 0); */
-  /* background:#b6aeae; */
-  /* background-blend-mode: overlay; */
-  /* background-size: cover; */
+  background:#dddddd;
   display:flex;
   height: 100vh;
   width: 100vw;
@@ -61,18 +59,39 @@
 }
 
 @keyframes back-change {
-  from { background: rgba(133,133,133,.95) }
-    to { background: rgba(0,0,0,1) }
+  from { background:#dddddd }
+    to { background:#333 }
+}
+
+@keyframes slide-away {
+  from { transform: translate(0%);  }
+    to { transform: translate(-100%);  }
+}
+
+@keyframes slideaway {
+  from { display: block; }
+  to { transform: translateY(40px); opacity: 0;}
+}
+
+.hide {
+  animation: slideaway 200ms;
+  display: none;
 }
 
 .all-solved {
+  .main-app-wrapper {
+    animation: slide-away .75s ease-out;
+    animation-delay: 4.5s;
+    animation-fill-mode: forwards;
+  }
+
   .main-app {
     animation: back-change 1s linear;
-    background: #000;
+    background: #333;
   }
   .crocker-code-logo {
     animation:App-logo-spin 1.5s ease-in-out;
-    animation-delay: 1.5s;
+    animation-delay: 2s;
     animation-iteration-count: 1;
     transform-origin: 39px 39px;
   }
