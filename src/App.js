@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import Button from "react-bootstrap/Button";
-import Image from "react-bootstrap/Image";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 
 import "./App.css";
 
-const isReady = true;
+const isReady = false;
 const App = () => {
   const [blueSolved, setBlueSolved] = useState(false);
   const [yellowSolved, setYellowSolved] = useState(false);
