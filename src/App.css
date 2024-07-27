@@ -78,6 +78,19 @@
   display: none;
 }
 
+.main-app-wrapper {
+  position: absolute;
+  top: 0;
+  height: 100vh;
+}
+
+.reveal-text {
+  display:flex;
+  font-size: 21px;
+  flex-direction: column;
+  text-align: center;
+  margin: 100px 0;
+}
 .all-solved {
   .main-app-wrapper {
     animation: slide-away .75s ease-out;
