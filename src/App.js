@@ -1,11 +1,10 @@
 import React, { useState } from "react";
-import Button from "react-bootstrap/Button";
 
 import "bootstrap/dist/css/bootstrap.min.css";
 
 import "./App.css";
 
-const isReady = false;
+const isReady = true;
 const App = () => {
   const [blueSolved, setBlueSolved] = useState(false);
   const [yellowSolved, setYellowSolved] = useState(false);
@@ -37,7 +36,7 @@ const App = () => {
                       type="text"
                       class="form-control"
                       id="blueInput"
-                      placeholder="○ Blue Solution"
+                      placeholder="Literature"
                       onChange={(e) => {
                         setBlueSolved(
                           e.target.value?.toLowerCase() === "nowhere",
@@ -45,7 +44,7 @@ const App = () => {
                       }}
                     />
                     <label for="blueInput">
-                      <strong>○</strong>
+                      <strong>Literature</strong>
                     </label>
                   </div>
                 </div>
@@ -58,7 +57,7 @@ const App = () => {
                       type="text"
                       class="form-control"
                       id="yellowInput"
-                      placeholder="○"
+                      placeholder="Photography"
                       onChange={(e) => {
                         setYellowSolved(
                           e.target.value?.toLowerCase() === "happy",
@@ -66,7 +65,7 @@ const App = () => {
                       }}
                     />
                     <label for="yellowInput">
-                      <strong>○</strong>
+                      <strong>Photography</strong>
                     </label>
                   </div>
                 </div>
@@ -79,7 +78,7 @@ const App = () => {
                       type="text"
                       class="form-control"
                       id="blackInput"
-                      placeholder="○"
+                      placeholder="Entertainment"
                       onChange={(e) => {
                         setBlackSolved(
                           e.target.value?.toLowerCase() === "zelda",
@@ -87,7 +86,7 @@ const App = () => {
                       }}
                     />
                     <label for="blackInput">
-                      <strong>○</strong>
+                      <strong>Entertainment</strong>
                     </label>
                   </div>
                 </div>
@@ -100,7 +99,7 @@ const App = () => {
                       type="text"
                       class="form-control"
                       id="greenInput"
-                      placeholder="○"
+                      placeholder="Athletics"
                       onChange={(e) => {
                         setGreenSolved(
                           e.target.value?.toLowerCase() === "teabox",
@@ -108,7 +107,7 @@ const App = () => {
                       }}
                     />
                     <label for="yellowInput">
-                      <strong>○</strong>
+                      <strong>Athletics</strong>
                     </label>
                   </div>
                 </div>
@@ -121,21 +120,18 @@ const App = () => {
                       type="text"
                       class="form-control"
                       id="redInput"
-                      placeholder="○"
+                      placeholder="Home Improvements"
                       onChange={(e) => {
                         setRedSolved(e.target.value?.toLowerCase() === "vodka");
                       }}
                     />
                     <label for="redInput">
-                      <strong>○</strong>
+                      <strong>Home Improvements</strong>
                     </label>
                   </div>
                 </div>
               </form>
             </div>
-            {allSolved && (
-              <Button onClick={() => console.log("tada")}>Submit</Button>
-            )}
           </div>
         </div>
       </div>
