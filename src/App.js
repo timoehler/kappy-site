@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import "./App.css";
 
-const normalize = (v) => v.toLowerCase().replace(/\./g, "").trim();
+const normalize = (v) => v.toLowerCase().replace(/[.$]/g, "").trim();
 
 const QUESTIONS = [
   { question: "What is the code hiding in the mines?", answer: "ilovegoose" },
@@ -24,7 +24,10 @@ const QUESTIONS = [
     question: "What word did Jess find in the crossword?",
     answer: "lion",
   },
-  { question: "How much does the magical spell cost?", answer: "800.85" },
+  {
+    question: "How much does the magical spell cost?",
+    isValid: (v) => ["800.85"].every((w) => v.includes(normalize(w))),
+  },
   { question: "Who should Rob invite to Red Rocks?", answer: "clare" },
   {
     question: "What annoys marlo the most?",
@@ -32,7 +35,7 @@ const QUESTIONS = [
   },
   {
     question: "What is TK's vault password?",
-    isValid: (v) => ["1770", "thielen", "458"].every((w) => v.includes(w)),
+    isValid: (v) => ["1970", "thielen", "458"].every((w) => v.includes(w)),
   },
 ].map((q) => ({
   ...q,
@@ -75,6 +78,9 @@ const App = () => {
 
   useEffect(() => {
     if (!allSolved) return undefined;
+    if (document.activeElement instanceof HTMLInputElement) {
+      document.activeElement.blur();
+    }
     const timers = [
       setTimeout(() => setPhase("drama"), 1200),
       setTimeout(() => setPhase("blackout"), 1200 + 3800),

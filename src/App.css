@@ -1,8 +1,9 @@
 .app {
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100svh;
   box-sizing: border-box;
   padding: 8px 10px;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   background: linear-gradient(160deg, #0a0420, #1f0838 50%, #06223a);
   color: #fff;
   font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -52,7 +53,7 @@
   width: 100%;
   max-width: 480px;
   flex: 1;
-  min-height: 0;
+  min-height: min-content;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -66,7 +67,7 @@
 .qa {
   flex: 1;
   overflow: hidden;
-  min-height: 0;
+  min-height: min-content;
   display: flex;
   align-items: center;
   padding: 4px 10px;
@@ -232,6 +233,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   box-sizing: border-box;
 }
 
@@ -244,13 +246,15 @@
 }
 
 @keyframes reveal {
-  from { opacity: 0; letter-spacing: 0.6em; filter: blur(8px); }
-  to { opacity: 1; letter-spacing: normal; filter: blur(0); }
+  from { opacity: 0; transform: translateY(16px); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 .splash {
   height: 100vh;
   height: 100dvh;
+  box-sizing: border-box;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   align-items: center;
