@@ -4,11 +4,19 @@ import "./Sweep.css";
 
 const COLS = 10;
 const ROWS = 26;
-const RANDOM_MINES = 2; // 30
+const RANDOM_MINES = 25; // 30
 // [row, col]
 const FIXED_MINES = [
-  [0, 0],
-
+  [8, 0], // i
+  [11, 1], // l
+  [14, 2], // o
+  [21, 3], // v
+  [4, 4], // e
+  [6, 5], // g
+  [14, 6], // o
+  [14, 7], // o
+  [18, 8], // s
+  [4, 9], // e
 ];
 
 const FIXED_KEYS = new Set(FIXED_MINES.map(([r, c]) => `${r}-${c}`));

@@ -5,32 +5,42 @@ import "./App.css";
 const normalize = (v) => v.toLowerCase().replace(/\./g, "").trim();
 
 const QUESTIONS = [
-  { question: "What color is the sky on a clear day?", answer: "blue" },
-  { question: "What is the capital of France?", answer: "paris" },
-  { question: "How many legs does a spider have?", answer: "eight" },
+  { question: "What is the code hiding in the mines?", answer: "ilovegoose" },
   {
-    question: "What is the largest planet in our solar system?",
-    answer: "jupiter",
+    question: "What car was Kappy driving?",
+    isValid: (v) => ["octane"].every((w) => v.includes(w)),
   },
-  { question: "What do bees make?", answer: "honey" },
-  { question: "What is frozen water called?", answer: "ice" },
-  { question: "What is the opposite of hot?", answer: "cold" },
+  { question: "Who stole Florene's Jimmy John's sandwhich?", answer: "jenny" },
   {
-    question: "Which animal is known as the king of the jungle?",
+    question: "What powerball number did Clare pick?",
+    answer: "7",
+  },
+  {
+    question: "What hidden letter did Harriet discover in the picture?",
+    answer: "a",
+  },
+
+  {
+    question: "What word did Jess find in the crossword?",
     answer: "lion",
   },
-  { question: "What is the fastest land animal?", answer: "cheetah" },
+  { question: "How much does the magical spell cost?", answer: "800.85" },
+  { question: "Who should Rob invite to Red Rocks?", answer: "clare" },
   {
-    question: "Enter the three magic words.",
-    isValid: (v) => ["foo", "bar", "baz"].every((w) => v.includes(w)),
+    question: "What annoys marlo the most?",
+    isValid: (v) => ["recorder"].every((w) => v.includes(w)),
+  },
+  {
+    question: "What is TK's vault password?",
+    isValid: (v) => ["1770", "thielen", "458"].every((w) => v.includes(w)),
   },
 ].map((q) => ({
   ...q,
-  isValid: q.isValid || ((v) => v === q.answer),
+  isValid: q.isValid || ((v) => v === normalize(q.answer)),
 }));
 
-const FINAL_TEXT = "Here is your final question to reveal the code";
-const FINAL_QUESTION = "Hello?";
+const FINAL_TEXT = "Here is your final question to reveal the code...";
+const FINAL_QUESTION = "What does everyone say on the slide?";
 const CONFETTI = ["🎉", "✨", "🎊", "⭐", "💥", "🔥"];
 
 const TITLE = "The Sameera Times";
