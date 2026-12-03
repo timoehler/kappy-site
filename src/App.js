@@ -1,150 +1,172 @@
-import React, { useState } from "react";
-
-import "bootstrap/dist/css/bootstrap.min.css";
+import React, { useEffect, useMemo, useState } from "react";
 
 import "./App.css";
 
-const isReady = true;
-const App = () => {
-  const [blueSolved, setBlueSolved] = useState(false);
-  const [yellowSolved, setYellowSolved] = useState(false);
-  const [blackSolved, setBlackSolved] = useState(false);
-  const [greenSolved, setGreenSolved] = useState(false);
-  const [redSolved, setRedSolved] = useState(false);
+const normalize = (v) => v.toLowerCase().replace(/\./g, "").trim();
 
-  const allSolved =
-    blueSolved && yellowSolved && blackSolved && greenSolved && redSolved;
-  if (!isReady) {
+const QUESTIONS = [
+  { question: "What color is the sky on a clear day?", answer: "blue" },
+  { question: "What is the capital of France?", answer: "paris" },
+  { question: "How many legs does a spider have?", answer: "eight" },
+  {
+    question: "What is the largest planet in our solar system?",
+    answer: "jupiter",
+  },
+  { question: "What do bees make?", answer: "honey" },
+  { question: "What is frozen water called?", answer: "ice" },
+  { question: "What is the opposite of hot?", answer: "cold" },
+  {
+    question: "Which animal is known as the king of the jungle?",
+    answer: "lion",
+  },
+  { question: "What is the fastest land animal?", answer: "cheetah" },
+  {
+    question: "Enter the three magic words.",
+    isValid: (v) => ["foo", "bar", "baz"].every((w) => v.includes(w)),
+  },
+].map((q) => ({
+  ...q,
+  isValid: q.isValid || ((v) => v === q.answer),
+}));
+
+const FINAL_TEXT = "Here is your final question to reveal the code";
+const FINAL_QUESTION = "Hello?";
+const CONFETTI = ["🎉", "✨", "🎊", "⭐", "💥", "🔥"];
+
+const TITLE = "The Sameera Times";
+
+const Splash = () => (
+  <div className="splash">
+    <div className="splash-paper">📰</div>
+    <div className="splash-title" aria-label={TITLE}>
+      {TITLE.split("").map((ch, i) => (
+        <span key={i} style={{ animationDelay: `${0.5 + i * 0.07}s` }}>
+          {ch === " " ? "\u00a0" : ch}
+        </span>
+      ))}
+    </div>
+    <div className="splash-sub">Extra! Extra! Solve all about it!</div>
+  </div>
+);
+
+const App = () => {
+  const [values, setValues] = useState(() => QUESTIONS.map(() => ""));
+  const [splash, setSplash] = useState(true);
+  const [phase, setPhase] = useState("playing"); // playing | drama | blackout | final | question
+
+  const solved = values.map((v, i) => QUESTIONS[i].isValid(normalize(v)));
+  const solvedCount = solved.filter(Boolean).length;
+  const allSolved = solvedCount === QUESTIONS.length;
+
+  useEffect(() => {
+    const t = setTimeout(() => setSplash(false), 5800);
+    return () => clearTimeout(t);
+  }, []);
+
+  useEffect(() => {
+    if (!allSolved) return undefined;
+    const timers = [
+      setTimeout(() => setPhase("drama"), 1200),
+      setTimeout(() => setPhase("blackout"), 1200 + 3800),
+      setTimeout(() => setPhase("final"), 1200 + 3800 + 1500),
+      setTimeout(() => setPhase("question"), 1200 + 3800 + 1500 + 6000),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [allSolved]);
+
+  const confetti = useMemo(
+    () =>
+      Array.from({ length: 40 }, (_, i) => ({
+        id: i,
+        emoji: CONFETTI[i % CONFETTI.length],
+        left: Math.random() * 100,
+        delay: Math.random() * 1.5,
+        duration: 1.5 + Math.random() * 2,
+      })),
+    [],
+  );
+
+  if (phase === "blackout" || phase === "final" || phase === "question") {
     return (
-      <div className="App">
-        <header className="App-header">?</header>
+      <div className="final-screen">
+        {phase === "final" && <h1 className="final-text">{FINAL_TEXT}</h1>}
+        {phase === "question" && (
+          <h1 className="final-text final-question">{FINAL_QUESTION}</h1>
+        )}
       </div>
     );
   }
 
+  if (splash) return <Splash />;
+
   return (
-    <div>
-      <div className="reveal-text">
-        <p>What an impressive feat, to find all that text...</p>
-        <p>but the letters that are missing will tell you what's next!</p>
-        <p>If that's not enough, here's another free clue:</p>
-        <p>Feel free to exclude F, G, J and Q!</p>
+    <div
+      className={`app ${allSolved ? "app-complete" : ""} ${
+        phase === "drama" ? "app-drama" : ""
+      }`}
+    >
+      <h1 className="title">{TITLE}</h1>
+      <div className="progress" aria-label="progress">
+        <div
+          className="progress-fill"
+          style={{ width: `${(solvedCount / QUESTIONS.length) * 100}%` }}
+        />
+        <span className="progress-label">
+          {solvedCount} / {QUESTIONS.length}
+        </span>
       </div>
-      <div className={`${allSolved ? "all-solved" : "all-not-solved"}`}>
-        <div className="main-app-wrapper">
-          <div className="main-app">
-            <div className="vertical-layout">
-              <div className="crocker-code-logo" />
-              <div>
-                <form class={`row g-3 ${blueSolved ? "was-validated" : ""}`}>
-                  <div className="blue input-container">
-                    <div class="form-floating">
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="blueInput"
-                        placeholder="Literature"
-                        onChange={(e) => {
-                          setBlueSolved(
-                            e.target.value?.toLowerCase() === "nowhere",
-                          );
-                        }}
-                      />
-                      <label for="blueInput">
-                        <strong>Literature</strong>
-                      </label>
-                    </div>
-                  </div>
-                </form>
 
-                <form class={`row g-3 ${yellowSolved ? "was-validated" : ""}`}>
-                  <div className="yellow input-container">
-                    <div class="form-floating">
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="yellowInput"
-                        placeholder="Photography"
-                        onChange={(e) => {
-                          setYellowSolved(
-                            e.target.value?.toLowerCase() === "happy",
-                          );
-                        }}
-                      />
-                      <label for="yellowInput">
-                        <strong>Photography</strong>
-                      </label>
-                    </div>
-                  </div>
-                </form>
+      <div className="qa-list">
+        {QUESTIONS.map((q, i) => (
+          <label
+            key={i}
+            className={`qa ${solved[i] ? "qa-solved" : ""}`}
+            style={{ "--hue": `${i * 36}deg` }}
+          >
+            <span className="qa-body">
+              <span className="qa-question">{q.question}</span>
+              <input
+                className="qa-input"
+                type="text"
+                value={values[i]}
+                readOnly={solved[i]}
+                placeholder="Type your answer…"
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                enterKeyHint="next"
+                onChange={(e) =>
+                  setValues((prev) =>
+                    prev.map((v, j) => (j === i ? e.target.value : v)),
+                  )
+                }
+              />
+            </span>
+          </label>
+        ))}
+      </div>
 
-                <form class={`row g-3 ${blackSolved ? "was-validated" : ""}`}>
-                  <div className="black input-container">
-                    <div class="form-floating">
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="blackInput"
-                        placeholder="Entertainment"
-                        onChange={(e) => {
-                          setBlackSolved(
-                            e.target.value?.toLowerCase() === "zelda",
-                          );
-                        }}
-                      />
-                      <label for="blackInput">
-                        <strong>Entertainment</strong>
-                      </label>
-                    </div>
-                  </div>
-                </form>
-
-                <form class={`row g-3 ${greenSolved ? "was-validated" : ""}`}>
-                  <div className="green input-container">
-                    <div class="form-floating">
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="greenInput"
-                        placeholder="Athletics"
-                        onChange={(e) => {
-                          setGreenSolved(
-                            e.target.value?.toLowerCase() === "teabox",
-                          );
-                        }}
-                      />
-                      <label for="yellowInput">
-                        <strong>Athletics</strong>
-                      </label>
-                    </div>
-                  </div>
-                </form>
-
-                <form class={`row g-3 ${redSolved ? "was-validated" : ""}`}>
-                  <div className="red input-container">
-                    <div class="form-floating">
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="redInput"
-                        placeholder="Home Improvements"
-                        onChange={(e) => {
-                          setRedSolved(
-                            e.target.value?.toLowerCase() === "vodka",
-                          );
-                        }}
-                      />
-                      <label for="redInput">
-                        <strong>Home Improvements</strong>
-                      </label>
-                    </div>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </div>
+      {phase === "drama" && (
+        <div className="drama" aria-hidden="true">
+          <div className="drama-flash" />
+          <div className="drama-ring" />
+          <div className="drama-text">SOLVED!</div>
+          {confetti.map((c) => (
+            <span
+              key={c.id}
+              className="confetti"
+              style={{
+                left: `${c.left}%`,
+                animationDelay: `${c.delay}s`,
+                animationDuration: `${c.duration}s`,
+              }}
+            >
+              {c.emoji}
+            </span>
+          ))}
         </div>
-      </div>
+      )}
     </div>
   );
 };
