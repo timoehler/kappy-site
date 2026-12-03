@@ -1,0 +1,123 @@
+.sweep-page {
+  min-height: 100vh;
+  background: #008080;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 4px;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.sweep-window {
+  --cell: min(34px, calc((100vw - 40px) / 11), calc((100vh - 150px) / 27));
+  --cell: min(34px, calc((100vw - 40px) / 11), calc((100dvh - 150px) / 27));
+  background: #c0c0c0;
+  padding: 6px;
+  border: 3px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+
+.sweep-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px;
+  margin-bottom: 6px;
+  border: 3px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+
+.sweep-lcd {
+  background: #000;
+  color: #f00;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 22px;
+  line-height: 1.1;
+  padding: 0 4px;
+  min-width: 52px;
+  text-align: center;
+  border: 2px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+
+.sweep-face,
+.sweep-mode {
+  background: #c0c0c0;
+  border: 3px solid;
+  border-color: #fff #808080 #808080 #fff;
+  cursor: pointer;
+}
+
+.sweep-face {
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  line-height: 1;
+  padding: 0;
+}
+
+.sweep-face:active,
+.sweep-mode.on {
+  border-color: #808080 #fff #fff #808080;
+}
+
+.sweep-mode {
+  width: 100%;
+  margin-top: 6px;
+  padding: 4px;
+  font-weight: bold;
+}
+
+.sweep-grid {
+  display: grid;
+  border: 3px solid;
+  border-color: #808080 #fff #fff #808080;
+}
+
+.sweep-cell {
+  width: var(--cell);
+  height: var(--cell);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Courier New", monospace;
+  font-weight: 900;
+  font-size: calc(var(--cell) * 0.6);
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #fff #808080 #808080 #fff;
+  cursor: pointer;
+}
+
+.sweep-cell.open {
+  border: 1px solid #808080;
+  cursor: default;
+}
+
+.sweep-cell.exploded {
+  background: #f00;
+}
+
+.sweep-head {
+  width: var(--cell);
+  height: var(--cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  font-size: calc(var(--cell) * 0.45);
+  background: #c0c0c0;
+  color: #000;
+}
+
+.sweep-cell.fixed-won {
+  background: #ffd700;
+  box-shadow: 0 0 6px 2px #ff8c00 inset;
+}
