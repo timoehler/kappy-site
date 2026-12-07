@@ -29,7 +29,7 @@ const QUESTIONS = [
   },
   { question: "Who should Rob invite to Red Rocks?", answer: "clare" },
   {
-    question: "What do you do that annoys marlo the most?",
+    question: "What does Rob do that annoys Marlo the most?",
     isValid: (v) =>
       [
         "recorder",
