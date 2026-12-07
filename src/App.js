@@ -25,9 +25,13 @@ const QUESTIONS = [
   },
   {
     question: "How much does the magical spell cost?",
-    isValid: (v) => ["800.85"].every((w) => v.includes(normalize(w))),
+    isValid: (v) => ["142.50"].every((w) => v.includes(normalize(w))),
   },
-  { question: "Who should Rob invite to Red Rocks?", answer: "clare" },
+  {
+    question:
+      "Based on the hotline recording, who should Rob invite to Red Rocks?",
+    answer: "clare",
+  },
   {
     question: "What does Rob do that annoys Marlo the most?",
     isValid: (v) =>
