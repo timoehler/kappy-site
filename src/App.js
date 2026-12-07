@@ -53,6 +53,7 @@ const QUESTIONS = [
         "music",
         "play",
         "drive",
+        "noise",
       ].some((w) => v.includes(w)),
   },
   {
