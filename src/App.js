@@ -5,7 +5,7 @@ import "./App.css";
 const normalize = (v) => v.toLowerCase().replace(/[.$]/g, "").trim();
 
 const QUESTIONS = [
-  { question: "What is the code hiding in the mines?", answer: "ilovegoose" },
+  { question: "What code did Tim hide in the mines?", answer: "ilovegoose" },
   {
     question: "What car was Kappy driving?",
     isValid: (v) => ["octane"].every((w) => v.includes(w)),
@@ -16,13 +16,12 @@ const QUESTIONS = [
     answer: "7",
   },
   {
-    question: "What hidden letter did Harriet discover in the picture?",
-    answer: "a",
+    question: "What hidden word did Harriet discover in the picture?",
+    answer: "belugas",
   },
-
   {
-    question: "What word did Jess find in the crossword?",
-    answer: "lion",
+    question: "What store did Jess stop at?",
+    answer: "ikea",
   },
   {
     question: "How much does the magical spell cost?",
@@ -30,11 +29,34 @@ const QUESTIONS = [
   },
   { question: "Who should Rob invite to Red Rocks?", answer: "clare" },
   {
-    question: "What annoys marlo the most?",
-    isValid: (v) => ["recorder"].every((w) => v.includes(w)),
+    question: "What do you do that annoys marlo the most?",
+    isValid: (v) =>
+      [
+        "recorder",
+        "talk",
+        "breathe",
+        "eat",
+        "sleep",
+        "anything",
+        "live",
+        "drink",
+        "sit",
+        "close",
+        "chew",
+        "yell",
+        "walk",
+        "phone",
+        "snore",
+        "sleep",
+        "screen",
+        "friend",
+        "music",
+        "play",
+        "drive",
+      ].some((w) => v.includes(w)),
   },
   {
-    question: "What is TK's vault password?",
+    question: "Can you guess TK's vault password?",
     isValid: (v) => ["1970", "thielen", "458"].every((w) => v.includes(w)),
   },
 ].map((q) => ({
